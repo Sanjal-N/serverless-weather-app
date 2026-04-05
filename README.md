@@ -1,3 +1,7 @@
+## 🌐 Live Demo 🚀
+
+👉 [Click here to use the Weather App](http://weather-app-xyz.s3-website.eu-north-1.amazonaws.com/)
+
 # serverless-weather-app
 Serverless Weather Information System using AWS Lambda, API Gateway, and S3
 # 🌤 Serverless Weather Information System
@@ -30,4 +34,4 @@ User → S3 Website → API Gateway → Lambda → OpenWeather API
 3. Click "Get Weather"
 
 ## 👨‍💻 Author
-Your Name
+Sanjal Nale
