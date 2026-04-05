@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .weather-icon {
+            font-size: 40px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🌤 Weather App</h1>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <br>
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+async function getWeather() {
+
+    let city = document.getElementById("city").value;
+
+    if (!city) {
+        alert("Enter a city");
+        return;
+    }
+
+    let url = "https://6zt21b7tx8.execute-api.eu-north-1.amazonaws.com/prod/weather?city=" + city;
+
+    try {
+        let response = await fetch(url);
+        let data = await response.json();
+
+        let icon = "☀️";
+
+        if (data.weather.includes("cloud")) icon = "☁️";
+        if (data.weather.includes("rain")) icon = "🌧️";
+        if (data.weather.includes("clear")) icon = "☀️";
+        if (data.weather.includes("snow")) icon = "❄️";
+
+        document.getElementById("result").innerHTML =
+            `<div class="weather-icon">${icon}</div>
+             <p><b>City:</b> ${city}</p>
+             <p><b>Temperature:</b> ${data.temperature} °C</p>
+             <p><b>Condition:</b> ${data.weather}</p>`;
+
+    } catch (error) {
+        document.getElementById("result").innerHTML =
+            "⚠️ Error fetching data";
+    }
+}
+</script>
+
+</body>
+</html>
